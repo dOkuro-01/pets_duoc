@@ -1,10 +1,17 @@
 import { Link, useParams } from 'react-router-dom'
-import { gatos } from '../data/gatos'
+import { useGatos } from '../hooks/useGatos'
 
 function DetalleGato() {
   const { id } = useParams()
 
-  const gato = gatos.find((gato) => gato.id === Number(id))
+  const catalogo = useGatos()
+
+  if (catalogo.estado === 'cargando') return <p role="status">Cargando ficha…</p>
+  if (catalogo.estado === 'error') {
+    return <p role="alert">No se pudo cargar la ficha. Intenta recargar la página.</p>
+  }
+
+  const gato = catalogo.gatos.find((gato) => gato.id === Number(id))
 
   if (!gato) {
     return (
@@ -21,7 +28,7 @@ function DetalleGato() {
   return (
     <section className="text-center">
       <img
-        src={gato.imagen}
+        src={import.meta.env.BASE_URL + gato.imagen}
         alt={`Foto de ${gato.nombre}`}
         className="img-fluid rounded mb-4"
         style={{ maxHeight: '350px', objectFit: 'cover' }}

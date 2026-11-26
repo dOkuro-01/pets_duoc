@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Manual de usuario de PawCats</title>
+  <style>
+    :root { font: 17px/1.6 system-ui, sans-serif; background: #f6f5fc; color: #252339; }
+    body { margin: 0; }
+    header, main { box-sizing: border-box; max-width: 1080px; margin: auto; padding: 2rem clamp(1rem, 5vw, 3rem); }
+    header { padding-bottom: .75rem; }
+    h1, h2 { line-height: 1.2; color: #383862; }
+    h1 { font-size: clamp(2.25rem, 5vw, 3.65rem); margin: .2em 0; }
+    h2 { margin-top: 0; }
+    p, li { max-width: 76ch; }
+    nav { display: flex; flex-wrap: wrap; gap: .5rem 1.2rem; padding-block: .65rem; }
+    a { color: #423e83; }
+    section { border-top: 1px solid #cfcee5; padding-block: 2rem; }
+    figure { margin: 1.5rem 0; }
+    img { box-sizing: border-box; display: block; width: 100%; height: auto; border: 1px solid #cfcee5; border-radius: .5rem; background: white; }
+    figcaption { font-size: .92rem; color: #4e4b68; margin-top: .5rem; }
+    code { overflow-wrap: anywhere; }
+    @page { size: A4; margin: 14mm; }
+    @media print {
+      :root { background: white; font-size: 12px; }
+      header, main { max-width: none; padding: 0; }
+      header > p { margin: .5rem 0; }
+      h1 { font-size: 28px; }
+      h2 { font-size: 19px; }
+      nav { display: none; }
+      section { padding-block: 1rem 0; }
+      section + section { break-before: page; }
+      figure { break-inside: avoid; margin: 1rem 0; }
+      img { width: auto; max-width: 100%; max-height: 310px; margin-inline: auto; }
+      figcaption { margin-top: .27rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <p>Pets Duoc · Desarrollo Fullstack II · Evaluación Parcial 3</p>
+    <h1>Manual de usuario de PawCats</h1>
+    <p>PawCats permite consultar gatos en adopción y enviar una solicitud de contacto. Las personas administradoras pueden gestionar el catálogo desde Swagger.</p>
+    <nav aria-label="Contenido">
+      <a href="#catalogo">Catálogo</a>
+      <a href="#sesion">Inicio de sesión</a>
+      <a href="#contacto">Contacto</a>
+      <a href="#administracion">Administración</a>
+    </nav>
+  </header>
+  <main>
+    <section id="catalogo">
+      <h2>Consultar el catálogo y abrir una ficha</h2>
+      <ol>
+        <li>Inicia el proyecto siguiendo el <a href="../README.md">README de Pets Duoc</a> y abre la <a href="http://localhost:5174/">página de PawCats</a>.</li>
+        <li>En el menú, pulsa <strong>Adopciones</strong>. Para abrir un perfil, selecciona <strong>Ver detalle</strong> en la tarjeta del gato.</li>
+        <li>Consulta su fotografía, descripción, edad y sexo. Pulsa <strong>Volver al catálogo</strong> para regresar.</li>
+      </ol>
+      <figure>
+        <img src="capturas/01-catalogo.png" width="1200" height="910" alt="Catálogo de PawCats con tarjetas que muestran el botón Ver detalle">
+        <figcaption>La página Adopciones muestra los perfiles almacenados en MySQL.</figcaption>
+      </figure>
+      <figure>
+        <img src="capturas/02-ficha.png" width="1200" height="910" alt="Ficha de Nube con fotografía, descripción, edad y sexo">
+        <figcaption>Vista de detalle de Nube, una ficha creada durante la demostración.</figcaption>
+      </figure>
+    </section>
+    <section id="sesion">
+      <h2>Iniciar sesión y comprobar que sigue activa</h2>
+      <ol>
+        <li>Pulsa <strong>Iniciar sesión</strong> en el menú e ingresa tu correo y contraseña.</li>
+        <li>Pulsa <strong>Entrar</strong>. PawCats vuelve al catálogo y muestra tu nombre y rol en el encabezado.</li>
+        <li>Recarga con <strong>F5</strong>. El encabezado seguirá mostrando tu rol mientras la sesión esté activa. Pulsa <strong>Cerrar sesión</strong> para salir.</li>
+      </ol>
+      <figure>
+        <img src="capturas/03-inicio-sesion.png" width="1200" height="910" alt="Formulario de inicio de sesión con campos de correo y contraseña">
+        <figcaption>Formulario de acceso para las cuentas de administrador y adoptante.</figcaption>
+      </figure>
+      <figure>
+        <img src="capturas/04-sesion-activa.png" width="1200" height="910" alt="Catálogo con el rol Administrador y el botón Cerrar sesión en el encabezado">
+        <figcaption>El encabezado conserva la sesión administrativa después de una recarga.</figcaption>
+      </figure>
+    </section>
+    <section id="contacto">
+      <h2>Enviar una solicitud de contacto</h2>
+      <ol>
+        <li>Abre <strong>Contacto</strong> desde el menú.</li>
+        <li>Completa nombre, teléfono y correo. Selecciona el tipo de vivienda.</li>
+        <li>Pulsa <strong>Enviar solicitud</strong>. Si hay un error en los datos, corrígelo y vuelve a enviar.</li>
+        <li>Cuando aparezca <strong>Solicitud recibida</strong>, anota el número de comprobante. Ese número identifica el registro guardado.</li>
+      </ol>
+      <figure>
+        <img src="capturas/05-contacto.png" width="1200" height="910" alt="Formulario de contacto con nombre, teléfono, correo y selector de tipo de vivienda">
+        <figcaption>Campos que solicita el formulario para iniciar el contacto por una adopción.</figcaption>
+      </figure>
+      <figure>
+        <img src="capturas/06-comprobante.png" alt="Pantalla de Contacto con el mensaje Solicitud recibida y el número de solicitud 2">
+        <figcaption>El comprobante aparece debajo del botón después de guardar la solicitud en MySQL.</figcaption>
+      </figure>
+    </section>
+    <section id="administracion">
+      <h2>Gestionar el catálogo desde Swagger</h2>
+      <ol>
+        <li>Abre <a href="http://127.0.0.1:3002/swagger-ui/index.html">Swagger local</a>. En <strong>Sesión</strong>, despliega <code>POST /api/auth/login</code>, pulsa <strong>Try it out</strong> e inicia sesión con la cuenta administradora.</li>
+        <li>Abre <code>GET /api/gatos</code> para consultar el catálogo. Para crear una ficha, usa <code>POST /api/gatos</code>, ajusta los datos del ejemplo y pulsa <strong>Execute</strong>. La respuesta <code>201</code> incluye el identificador.</li>
+        <li>Para editar una ficha, abre <code>PUT /api/gatos/{id}</code>. Escribe su identificador en el campo <strong>id</strong> y completa el JSON con los valores de la ficha. Pulsa <strong>Execute</strong> y comprueba el código <code>200</code>.</li>
+        <li>Para eliminar una ficha, usa <code>DELETE /api/gatos/{id}</code> con el identificador correspondiente. El código <code>204</code> confirma la eliminación. Para practicar, usa una ficha creada para esa prueba.</li>
+        <li>Recarga Adopciones para ver el resultado. Cuando termines, ejecuta <code>POST /api/auth/logout</code> en Swagger para cerrar esa sesión.</li>
+      </ol>
+      <figure>
+        <img src="capturas/07-swagger.png" width="1200" height="910" alt="Swagger local con las operaciones GET, POST, PUT y DELETE del catálogo">
+        <figcaption>Swagger documenta los métodos del catálogo, el acceso por sesión y la recepción de solicitudes.</figcaption>
+      </figure>
+    </section>
+  </main>
+</body>
+</html>

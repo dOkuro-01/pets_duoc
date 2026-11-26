@@ -5,11 +5,15 @@ import Adopciones from './pages/Adopciones'
 import Contacto from './pages/Contacto'
 import DetalleGato from './pages/DetalleGato'
 import Servicios from './pages/Servicios'
+import IniciarSesion from './pages/IniciarSesion'
+import { useSesion } from './hooks/useSesion'
 
 function App() {
+  const { usuario, cargando, ingresar, salir } = useSesion()
+
   return (
     <>
-      <Navbar />
+      <Navbar usuario={usuario} cargando={cargando} salir={salir} />
 
       <main>
         <Routes>
@@ -59,6 +63,15 @@ function App() {
               <main className="container py-5">
                 <Servicios />
               </main>
+            }
+          />
+
+          <Route
+            path="/iniciar-sesion"
+            element={
+              <div className="container py-5">
+                <IniciarSesion usuario={usuario} cargando={cargando} ingresar={ingresar} />
+              </div>
             }
           />
 
