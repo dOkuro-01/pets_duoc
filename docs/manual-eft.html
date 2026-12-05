@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es-CL">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manual de usuario de PawCats para el Examen Transversal</title>
+<style>
+@page { size: A4; margin: 14mm; }
+:root { font: 16px/1.55 system-ui, sans-serif; color: #252339; }
+body { max-width: 980px; margin: auto; padding: 1.3rem; }
+h1,h2 { line-height: 1.15; color: #373563; }
+h1 { font-size: 2rem; margin: .3rem 0; }
+h2 { margin: 0 0 .7rem; font-size: 1.4rem; }
+section { border-top: 1px solid #cecbe0; padding-top: 1rem; margin-top: 1rem; }
+figure { break-inside: avoid; margin: .8rem 0; }
+figure img { display: block; box-sizing: border-box; max-width: 100%; height: auto; border: 1px solid #000; margin: .3rem 0; }
+figcaption { font-size: .92rem; }
+figure p { margin: .3rem 0 0; font-size: .92rem; }
+li + li { margin-top: .2rem; }
+@media print {
+  :root { font-size: 13px; }
+  body { max-width: none; padding: 0; }
+  section + section { break-before: page; }
+  figure img { max-height: 310px; width: auto; }
+  main section:first-child figure img { max-height: 245px; }
+}
+</style>
+<header>
+  <p>DSY1104 · Desarrollo Fullstack II · Evaluación Final Transversal</p>
+  <h1>Manual de usuario de PawCats</h1>
+  <p>PawCats permite consultar fichas de gatos en adopción y enviar solicitudes de contacto. El equipo administrador puede mantener el catálogo desde el sitio.</p>
+</header>
+<main>
+<section>
+  <h2>Consultar el catálogo</h2>
+  <ol>
+    <li>Abre PawCats y selecciona <strong>Adopciones</strong> en el menú.</li>
+    <li>Pulsa <strong>Ver detalle</strong> en una tarjeta para leer la descripción y conocer la edad y el sexo del gato. Usa <strong>Volver al catálogo</strong> para regresar.</li>
+  </ol>
+  <figure><figcaption><strong>Figura 1</strong><br>Catálogo de adopciones</figcaption>
+    <img src="capturas-eft/01-catalogo.png" alt="Tarjetas con las fotos, nombres y descripciones de los gatos">
+    <p><strong>Nota.</strong> Las fichas se cargan desde la API y se muestran en una cuadrícula adaptable.</p></figure>
+  <figure><figcaption><strong>Figura 2</strong><br>Ficha de Luna</figcaption>
+    <img src="capturas-eft/02-detalle.png" alt="Ficha de Luna con su fotografía, descripción, edad y sexo">
+    <p><strong>Nota.</strong> Cada ficha se abre con un identificador propio.</p></figure>
+</section>
+<section>
+  <h2>Iniciar sesión y gestionar fichas</h2>
+  <ol>
+    <li>Selecciona <strong>Iniciar sesión</strong> e ingresa el correo y la contraseña de tu cuenta de práctica.</li>
+    <li>Si tu cuenta es administradora, pulsa <strong>Gestionar fichas</strong>. El panel muestra el catálogo y las acciones disponibles.</li>
+    <li>Presiona <strong>F5</strong> para recargar. El sitio conserva el acceso mientras la sesión sigue activa. Usa <strong>Cerrar sesión</strong> cuando termines.</li>
+  </ol>
+  <figure><figcaption><strong>Figura 3</strong><br>Formulario de inicio de sesión</figcaption>
+    <img src="capturas-eft/03-sesion.png" alt="Campos de correo y contraseña en el formulario de acceso">
+    <p><strong>Nota.</strong> La cuenta administradora y la cuenta adoptante ingresan por el mismo formulario.</p></figure>
+  <figure><figcaption><strong>Figura 4</strong><br>Panel de administración después de recargar</figcaption>
+    <img src="capturas-eft/04-panel.png" alt="Panel con el botón Nueva ficha y las acciones Editar y Eliminar">
+    <p><strong>Nota.</strong> La pantalla muestra una ficha temporal que se creó para la demostración.</p></figure>
+</section>
+<section>
+  <h2>Crear, editar y eliminar fichas</h2>
+  <ol>
+    <li>Pulsa <strong>Nueva ficha</strong>. Completa nombre, edad, sexo, fotografía y descripción. Selecciona <strong>Guardar ficha</strong> y revisa la confirmación.</li>
+    <li>Pulsa <strong>Editar</strong> en una fila. Cambia la información deseada y guarda. Abre el catálogo para comprobar el cambio.</li>
+    <li>Para retirar una ficha de práctica, pulsa <strong>Eliminar</strong> y confirma. La ficha desaparece del listado.</li>
+  </ol>
+  <figure><figcaption><strong>Figura 5</strong><br>Edición de una ficha</figcaption>
+    <img src="capturas-eft/05-editar.png" alt="Formulario de edición con los datos de la ficha de práctica">
+    <p><strong>Nota.</strong> La edad admite texto, por ejemplo, 7 meses.</p></figure>
+  <figure><figcaption><strong>Figura 6</strong><br>Acceso al panel con rol adoptante</figcaption>
+    <img src="capturas-eft/06-acceso-restringido.png" alt="Mensaje que indica que el panel requiere una cuenta administradora">
+    <p><strong>Nota.</strong> Una cuenta adoptante puede consultar las fichas y usar Contacto.</p></figure>
+</section>
+<section>
+  <h2>Enviar una solicitud de contacto</h2>
+  <ol>
+    <li>Abre <strong>Contacto</strong>. Completa tu nombre, teléfono y correo, y selecciona el tipo de vivienda.</li>
+    <li>Pulsa <strong>Enviar solicitud</strong>. Si el formulario señala un error, corrige el campo indicado.</li>
+    <li>Anota el número que aparece junto a <strong>Solicitud recibida</strong>. El número identifica el registro guardado en la base.</li>
+  </ol>
+  <figure><figcaption><strong>Figura 7</strong><br>Comprobante de una solicitud</figcaption>
+    <img src="capturas-eft/07-contacto.png" alt="Formulario de contacto con el mensaje de confirmación y el número de solicitud">
+    <p><strong>Nota.</strong> La solicitud inicia el contacto con la fundación. La revisión se realiza fuera de la aplicación.</p></figure>
+  <h2>Consultar la API en Swagger</h2>
+  <p>Con Spring Boot en ejecución, abre <strong>/swagger-ui/index.html</strong> en la dirección de la API. La página documenta el catálogo, la sesión y el formulario de contacto.</p>
+  <figure><figcaption><strong>Figura 8</strong><br>Operaciones de la API REST</figcaption>
+    <img src="capturas-eft/08-swagger.png" alt="Swagger con operaciones del catálogo, solicitudes y sesión">
+    <p><strong>Nota.</strong> Para ejecutar las escrituras del catálogo desde Swagger, inicia sesión como administrador en esa misma página.</p></figure>
+</section>
+</main>
+</html>

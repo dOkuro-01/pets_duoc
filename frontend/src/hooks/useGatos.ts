@@ -6,7 +6,7 @@ type EstadoCatalogo =
   | { estado: 'listo'; gatos: Gato[] }
   | { estado: 'error' }
 
-export function useGatos(): EstadoCatalogo {
+export function useGatos(revision = 0): EstadoCatalogo {
   const [catalogo, setCatalogo] = useState<EstadoCatalogo>({ estado: 'cargando' })
 
   useEffect(() => {
@@ -25,7 +25,7 @@ export function useGatos(): EstadoCatalogo {
 
     void cargar()
     return () => peticion.abort()
-  }, [])
+  }, [revision])
 
   return catalogo
 }

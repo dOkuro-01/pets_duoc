@@ -50,6 +50,7 @@ function Navbar({ usuario, cargando, salir }: Props) {
 
           {!cargando && (usuario ? (
             <div className="d-flex flex-wrap align-items-center gap-2 text-white">
+              {usuario.role === 'admin' && <NavLink to="/administracion" className="nav-link">Gestionar fichas</NavLink>}
               <span>{usuario.name} · {usuario.role === 'admin' ? 'Administrador' : 'Adoptante'}</span>
               <button type="button" className="btn btn-outline-light btn-sm" disabled={cerrando}
                 onClick={cerrarSesion}>Cerrar sesión</button>

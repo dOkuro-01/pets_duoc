@@ -6,7 +6,7 @@ export default defineConfig(({ mode }) => ({
   base: mode === 'production' ? '/pets_duoc/' : '/',
   server: {
     proxy: {
-      '/api': 'http://127.0.0.1:3002',
+      '/api': process.env.PETS_API_TARGET ?? 'http://127.0.0.1:3002',
     },
   },
 }))

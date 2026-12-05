@@ -1,0 +1,23 @@
+<!doctype html><html lang="es-CL"><meta charset="utf-8"><title>Evidencia de integración de PawCats</title><style>
+@page { size: A4; margin: 16mm 17mm; }
+:root { color:#242239; font:14px/1.5 Arial,sans-serif; }
+body { max-width: 890px; margin:auto; padding:24px; }
+@media print { body { padding:0; } .page { break-before:page; } }
+header { border-bottom:2px solid #51467d; padding-bottom:12px; margin-bottom:18px; }
+h1,h2,h3 { color:#373563; line-height:1.18; }
+h1 { font-size:31px; margin:6px 0; } h2 { font-size:19px; margin:18px 0 8px; break-after:avoid; }
+p { margin:7px 0; } .meta { color:#4d4569; }
+table { width:100%; border-collapse:collapse; margin:11px 0; font-size:13px; }
+th,td { border:1px solid #c9c5da; padding:7px 8px; text-align:left; vertical-align:top; }
+th { background:#e9e5f3; color:#312852; } tr { break-inside:avoid; }
+code { font-size:.94em; overflow-wrap:anywhere; }
+pre { border-left:3px solid #51467d; padding:10px 14px; background:#f2eff8; white-space:pre-wrap; }
+a { color:#423e83; }
+</style><body><header><div class="meta">PawCats · Desarrollo Fullstack II · DSY1104</div><h1>Evidencia de integración de PawCats</h1><div class="meta">Evaluación Final Transversal · Xaviera, Krishna y David</div></header><main>
+<h2>Alcance de la verificación</h2>
+<p>El docente indicó que los puntos 5 y 6 sobre pruebas frontend no se exigen. Este documento conserva la evidencia disponible de la integración del proyecto. La suite existente usa una API Spring Boot con H2 en memoria. El recorrido de aceptación se ejecutó en Chrome con MySQL 8.0 de ensayo.</p>
+<table><thead><tr><th scope="col">Caso</th><th scope="col">Verificación realizada</th><th scope="col">Resultado</th></tr></thead><tbody><tr><td>Catálogo</td><td>Consulta pública y apertura de la ficha de Luna.</td><td>Catálogo y detalle visibles.</td></tr><tr><td>CRUD desde React</td><td>Crear ficha temporal, editar su edad, comprobar el detalle y eliminar.</td><td>Los cambios se reflejaron en el catálogo.</td></tr><tr><td>Roles</td><td>Intentar abrir el panel como adoptante y comprobar permisos por API.</td><td>Panel restringido y escrituras rechazadas según el rol.</td></tr><tr><td>Sesión</td><td>Recargar con sesión administrativa y comprobar cierre por API.</td><td>Sesión recuperada en React. Cierre revocado.</td></tr><tr><td>Contacto</td><td>Validar un correo incorrecto en la prueba existente y enviar datos ficticios en Chrome.</td><td>400 para datos inválidos y comprobante para la solicitud válida.</td></tr><tr><td>Migraciones</td><td>Arrancar el backend contra MySQL de ensayo con esquema vacío.</td><td>Flyway aplicó V1, V2 y V3.</td></tr></tbody></table>
+<h2>Reproducción</h2>
+<p>Compila el backend con <code>mvn package</code>. En el directorio que contiene <code>backend</code> y <code>tests</code>, ejecuta <code>node --test tests/integracion.mjs</code>. Para verificar la experiencia con MySQL, arranca el sistema siguiendo los README y repite el recorrido del manual.</p>
+<p>No se calculó un porcentaje de cobertura de líneas o ramas. La evidencia anterior corresponde a los casos funcionales enumerados.</p>
+</main></body></html>

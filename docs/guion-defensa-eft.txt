@@ -1,0 +1,61 @@
+Guion de defensa de PawCats
+Evaluación Final Transversal de Desarrollo Fullstack II
+Xaviera, Krishna y David
+15 minutos de exposición y 5 minutos de preguntas
+
+Antes de exponer
+Dejar abiertos el frontend, el panel, el Swagger local y el historial de Git. Usar datos ficticios en Contacto y una ficha desechable para la demostración. Verificar que la aplicación esté conectada a MySQL y que ambas cuentas de práctica funcionen. Evitar mostrar contraseñas o datos de solicitudes en la proyección.
+
+XAVIERA | 0:00 a 5:00 | Diapositivas 1 a 3
+
+0:00 a 0:40 — Presentación
+«Somos Xaviera, Krishna y David. PawCats continúa el proyecto semestral de una fundación que facilita la adopción de gatos. Cualquier visitante puede consultar las fichas y dejar sus datos para iniciar el contacto. La administración mantiene el catálogo desde un panel.»
+
+0:40 a 2:30 — Catálogo y diseño
+Abrir Adopciones y el detalle de Luna. Reducir el ancho de la ventana para mostrar cómo cambia la cuadrícula.
+«Las tarjetas son componentes reutilizables de React. Cada una recibe los datos de su ficha y lleva al detalle. Bootstrap organiza la cuadrícula según el ancho. Usamos header, nav, main, section y footer para ordenar el contenido, y mantenemos los estilos propios en CSS externo.»
+
+2:30 a 5:00 — Validación y contacto
+Abrir Contacto. Intentar enviar con un campo pendiente o un correo inválido. Corregir y enviar con datos ficticios.
+«El formulario asocia cada etiqueta a su campo y muestra errores donde se necesitan. Cuando los datos están completos, React envía la solicitud. Spring Boot vuelve a validarla y devuelve un número después de guardarla. Ese comprobante aparece en la página.»
+Pase: «Krishna va a mostrar cómo se guarda la información y cómo se administra el catálogo.»
+
+KRISHNA | 5:00 a 10:00 | Diapositivas 4 a 6
+
+5:00 a 6:40 — Arquitectura y base
+«React envía peticiones HTTP. Vite reenvía las rutas /api a Spring Boot durante el desarrollo. El backend valida los datos y consulta MySQL con JDBC. Flyway aplica las migraciones que crean gatos, usuarios y sesiones, así como solicitudes de contacto. Cada sesión se relaciona con su usuario.»
+
+6:40 a 9:00 — CRUD en vivo
+Con sesión administradora, abrir Gestionar fichas. Crear Demo defensa. Poner 6 meses y guardar. Editar a 7 meses, abrir el detalle público y señalar el cambio. Volver al panel y borrar solo Demo defensa.
+«Creamos, consultamos, actualizamos y eliminamos el mismo registro desde React. El panel vuelve a pedir el catálogo cuando la operación termina y muestra los datos que ahora están en la base.»
+
+9:00 a 10:00 — Swagger
+«Swagger muestra el contrato REST. GET lista, POST crea, PUT actualiza por ID y DELETE elimina. POST devuelve 201. PUT devuelve 200. DELETE devuelve 204 porque ya completó la operación y no necesita devolver un cuerpo.»
+Pase: «David va a mostrar cómo se conserva la sesión y quién puede hacer estos cambios.»
+
+DAVID | 10:00 a 15:00 | Diapositivas 7 a 9
+
+10:00 a 11:50 — Autenticación y recarga
+Mantener abierta la sesión administradora y recargar con F5.
+«Spring Boot verifica la contraseña con BCrypt y entrega un JWT en una cookie HttpOnly. Al recargar, React consulta GET /api/auth/me y el navegador envía la cookie. El servidor comprueba la firma, el vencimiento y la sesión. Cerrar sesión revoca el identificador en la base.»
+
+11:50 a 13:30 — Roles
+Cerrar la sesión administrativa, entrar con la cuenta adoptante y abrir /administracion.
+«El rol adoptante puede consultar el catálogo y enviar un contacto. React restringe el acceso al panel. Spring Boot también aplica el permiso en el endpoint. 401 significa que falta una sesión válida. 403 significa que el usuario tiene sesión, pero su rol no permite la operación.»
+
+13:30 a 15:00 — Git y cierre
+Mostrar los commits reales de la Prueba 3 y de la versión final cuando esté publicada. Explicar un cambio que el equipo pueda defender sin atribuir aportes que no correspondan.
+«En la Prueba 3 administrábamos las fichas desde Swagger. En el examen trasladamos ese flujo a React y mantuvimos las restricciones en el servidor. Verificamos el recorrido con MySQL y dejamos el manual para repetirlo.»
+
+PREGUNTAS | 15:00 a 20:00
+
+Xaviera — ¿Por qué validar en React y en Spring Boot?
+React ayuda a corregir antes de enviar. Spring Boot protege la base frente a peticiones directas o datos incorrectos.
+
+Krishna — ¿Cómo se comprueba que hubo una actualización y no una ficha nueva?
+El PUT conserva el ID. Al volver al detalle del mismo ID, cambia la edad y se mantienen los datos de esa ficha.
+
+David — ¿Por qué basta recargar para recuperar la sesión?
+React consulta /api/auth/me. La cookie sigue en el navegador y el servidor comprueba que la sesión del JWT continúe activa.
+
+Los tres — Cada integrante debe poder ubicar la evidencia del caso, explicar al menos una decisión técnica y responder sobre su aporte real.

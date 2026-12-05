@@ -1,0 +1,29 @@
+<!doctype html><html lang="es-CL"><meta charset="utf-8"><title>Especificación de requisitos de PawCats v3</title><style>
+@page { size: A4; margin: 16mm 17mm; }
+:root { color:#242239; font:14px/1.5 Arial,sans-serif; }
+body { max-width: 890px; margin:auto; padding:24px; }
+@media print { body { padding:0; } .page { break-before:page; } }
+header { border-bottom:2px solid #51467d; padding-bottom:12px; margin-bottom:18px; }
+h1,h2,h3 { color:#373563; line-height:1.18; }
+h1 { font-size:31px; margin:6px 0; } h2 { font-size:19px; margin:18px 0 8px; break-after:avoid; }
+p { margin:7px 0; } .meta { color:#4d4569; }
+table { width:100%; border-collapse:collapse; margin:11px 0; font-size:13px; }
+th,td { border:1px solid #c9c5da; padding:7px 8px; text-align:left; vertical-align:top; }
+th { background:#e9e5f3; color:#312852; } tr { break-inside:avoid; }
+code { font-size:.94em; overflow-wrap:anywhere; }
+pre { border-left:3px solid #51467d; padding:10px 14px; background:#f2eff8; white-space:pre-wrap; }
+a { color:#423e83; }
+</style><body><header><div class="meta">PawCats · Desarrollo Fullstack II · DSY1104</div><h1>Especificación de requisitos de PawCats v3</h1><div class="meta">Evaluación Final Transversal · Xaviera, Krishna y David</div></header><main>
+<h2>Propósito y alcance</h2>
+<p>PawCats continúa el caso semestral de adopción de gatos. Los visitantes consultan fichas y pueden enviar una solicitud de contacto. El equipo administrador mantiene el catálogo en un panel privado. La fundación revisa cada solicitud fuera de la plataforma.</p>
+<h2>Actores</h2>
+<p><strong>Visitante:</strong> consulta Inicio, Adopciones, Servicios y Contacto. <strong>Adoptante:</strong> accede con su cuenta y conserva las funciones públicas. <strong>Administrador:</strong> mantiene las fichas del catálogo. El backend aplica estos permisos a las operaciones de escritura.</p>
+<h2>Requisitos funcionales y criterios de aceptación</h2>
+<table><thead><tr><th scope="col">ID</th><th scope="col">Requisito</th><th scope="col">Criterio de aceptación</th></tr></thead><tbody><tr><td>RF-01</td><td>Consultar el catálogo y el detalle</td><td>Adopciones muestra foto, nombre y descripción. El detalle incorpora edad y sexo.</td></tr><tr><td>RF-02</td><td>Enviar una solicitud de contacto</td><td>Con nombre, teléfono válido, correo válido y vivienda admitida, se guarda un registro y se devuelve su número. Los datos inválidos producen un error.</td></tr><tr><td>RF-03</td><td>Iniciar, recuperar y cerrar sesión</td><td>Una cuenta válida entra. Una recarga conserva el acceso durante la vigencia. El cierre revoca la sesión.</td></tr><tr><td>RF-04</td><td>Crear, editar y eliminar fichas</td><td>Un administrador puede crear un perfil, editarlo por su ID y eliminarlo tras confirmar la acción. El catálogo refleja el resultado.</td></tr><tr><td>RF-05</td><td>Restringir el panel y las escrituras</td><td>El visitante se dirige al acceso. El adoptante recibe un mensaje de restricción. La API responde 401 sin sesión o 403 con un rol sin permiso.</td></tr></tbody></table>
+<h2>Reglas de negocio y datos</h2>
+<p>La ficha contiene nombre, descripción, edad, sexo y una fotografía del catálogo. La edad admite texto. El sexo admite Hembra o Macho. El identificador se asigna en MySQL. El tipo de vivienda acepta casa, departamento u otro. La solicitud guarda fecha y datos de contacto.</p>
+<h2>Requisitos no funcionales</h2>
+<p>La aplicación se ejecuta en un navegador actual. Bootstrap adapta la interfaz a distintos anchos. Spring Boot valida los datos recibidos. BCrypt protege contraseñas. La cookie de sesión es HttpOnly y SameSite=Lax. MySQL guarda los registros y Flyway versiona el esquema.</p>
+<h2>Trazabilidad</h2>
+<p>RF-01 y RF-04 usan <code>/api/gatos</code>. RF-02 usa <code>/api/solicitudes</code>. RF-03 y RF-05 se respaldan con <code>/api/auth</code> y la comprobación del rol en las escrituras.</p>
+</main></body></html>
